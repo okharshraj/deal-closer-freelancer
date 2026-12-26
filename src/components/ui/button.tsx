@@ -2,23 +2,61 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
-type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "accent";
-type Size = "sm" | "md" | "lg";
+type Variant =
+  | "primary"
+  | "default"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "danger"
+  | "destructive"
+  | "accent"
+  | "link";
+type Size = "sm" | "md" | "default" | "lg" | "icon";
+
+const baseClasses =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium tracking-tight cursor-pointer transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0";
+
+const primary =
+  "border border-transparent bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(31,29,26,0.08)] hover:bg-[var(--primary-hover)]";
+const destructive =
+  "border border-transparent bg-[var(--destructive)] text-[color:var(--destructive-foreground)] hover:opacity-90";
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-primary text-primary-foreground hover:opacity-90 border border-transparent",
-  accent: "bg-accent text-accent-foreground hover:opacity-90 border border-transparent",
-  secondary: "bg-surface-muted text-foreground hover:bg-border/60 border border-transparent",
-  outline: "bg-surface text-foreground border border-border hover:bg-surface-muted",
-  ghost: "bg-transparent text-foreground hover:bg-surface-muted border border-transparent",
-  danger: "bg-danger text-white hover:opacity-90 border border-transparent",
+  primary,
+  default: primary,
+  secondary:
+    "border border-border bg-[var(--secondary)] text-[color:var(--secondary-foreground)] hover:bg-[var(--surface-hover)]",
+  outline:
+    "border border-border bg-[var(--card)] text-foreground hover:border-[color:var(--border-strong)] hover:bg-[var(--secondary)]",
+  ghost:
+    "border border-transparent bg-transparent text-muted-foreground hover:bg-[var(--secondary)] hover:text-foreground",
+  danger: destructive,
+  destructive,
+  accent:
+    "border border-transparent bg-[var(--accent)] text-[color:var(--accent-foreground)] hover:opacity-90",
+  link: "h-auto p-0 text-[color:var(--primary)] underline-offset-4 hover:underline",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5",
-  md: "h-9 px-4 text-sm gap-2",
-  lg: "h-11 px-5 text-sm gap-2",
+  sm: "h-8 px-3 text-xs",
+  md: "h-9 px-4 py-2",
+  default: "h-9 px-4 py-2",
+  lg: "h-11 px-6 font-semibold",
+  icon: "h-9 w-9 p-0",
 };
+
+export function buttonVariants({
+  variant = "primary",
+  size = "md",
+  className,
+}: {
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+} = {}) {
+  return cn(baseClasses, sizeClasses[size], variantClasses[variant], className);
+}
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -27,23 +65,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", loading = false, disabled, children, ...props }, ref) => {
-    return (
-      <button
-        ref={ref}
-        disabled={disabled || loading}
-        className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
-          variantClasses[variant],
-          sizeClasses[size],
-          className
-        )}
-        {...props}
-      >
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-        {children}
-      </button>
-    );
-  }
+  ({ className, variant, size, loading = false, disabled, children, ...props }, ref) => (
+    <button
+      ref={ref}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={buttonVariants({ variant, size, className })}
+      {...props}
+    >
+      {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
+      {children}
+    </button>
+  )
 );
 Button.displayName = "Button";
