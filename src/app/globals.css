@@ -3,66 +3,62 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Deal Closer design system
-   Light is the default. Add class="dark" to <html> for dark.
-   Components read tokens only, so both themes share the same rules.
+   Deal Closer design system: warm editorial fintech
+   Light (ivory) is the default. `.dark` on <html> gives warm espresso.
    ========================================================================== */
 
-/* 1. Light theme */
+/* 1. Warm light theme */
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --background: #ffffff;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --surface-subtle: #fafafa;
-  --surface-hover: #f4f4f5;
+  --background: #f7f4ee;
+  --foreground: #1f1d1a;
+  --card: #fffdf9;
+  --card-foreground: #1f1d1a;
+  --popover: #fffdf9;
+  --popover-foreground: #1f1d1a;
+  --surface-subtle: #efeae1;
+  --surface-hover: #e8e2d7;
 
-  /* Borders */
-  --border: #e4e4e7;
-  --border-subtle: rgba(9, 9, 11, 0.06);
-  --border-strong: #d4d4d8;
-  --input: #e4e4e7;
+  --border: #e5dfd5;
+  --border-subtle: rgba(31, 29, 26, 0.06);
+  --border-strong: #d2c9bc;
+  --input: #dcd5c9;
 
-  /* Actions and text */
-  --primary: #09090b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --subtle-foreground: #a1a1aa;
-  --ring: #18181b;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-foreground: #fffdf9;
+  --secondary: #efeae1;
+  --secondary-foreground: #1f1d1a;
+  --muted: #efeae1;
+  --muted-foreground: #6b655d;
+  --subtle-foreground: #8e877e;
+  --ring: #0f766e;
 
-  /* Status: fills, icons, borders */
-  --accent: #059669;
-  --accent-foreground: #09090b;
-  --success: #059669;
+  --accent: #047857;
+  --accent-foreground: #fffdf9;
+  --success: #047857;
   --success-muted: #ecfdf5;
-  --warning: #d97706;
+  --success-border: rgba(4, 120, 87, 0.22);
+  --warning: #b45309;
   --warning-muted: #fffbeb;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
+  --warning-border: rgba(180, 83, 9, 0.22);
+  --destructive: #b91c1c;
+  --destructive-foreground: #fffdf9;
   --destructive-muted: #fef2f2;
+  --destructive-border: rgba(185, 28, 28, 0.22);
 
-  /* Status: small text (darker, for contrast) */
-  --success-text: #047857;
-  --warning-text: #b45309;
-  --destructive-text: #b91c1c;
+  --shadow-xs: 0 1px 2px 0 rgba(31, 29, 26, 0.04);
+  --shadow-card: 0 2px 8px -2px rgba(31, 29, 26, 0.05),
+    0 1px 2px 0 rgba(31, 29, 26, 0.03);
+  --shadow-receipt: 0 10px 30px -10px rgba(31, 29, 26, 0.08),
+    0 1px 3px 0 rgba(31, 29, 26, 0.04);
 
-  /* Effects */
-  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  --shadow-paper: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  --selection: rgba(9, 9, 11, 0.12);
-  --scrollbar: #d4d4d8;
-  --scrollbar-hover: #a1a1aa;
-  --grid-line: rgba(9, 9, 11, 0.04);
+  --selection: rgba(15, 118, 110, 0.16);
+  --scrollbar: #d2c9bc;
+  --scrollbar-hover: #b8ad9e;
+  --grid-line: rgba(31, 29, 26, 0.045);
 
-  /* Geometry and motion (same in both themes) */
   --radius: 0.5rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
@@ -70,62 +66,68 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 2. Dark theme */
+/* 2. Warm espresso dark theme */
 .dark {
   color-scheme: dark;
 
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111113;
-  --card-foreground: #fafafa;
-  --popover: #141416;
-  --popover-foreground: #fafafa;
-  --surface-subtle: #111113;
-  --surface-hover: #18181b;
+  --background: #141210;
+  --foreground: #f5f2eb;
+  --card: #1c1916;
+  --card-foreground: #f5f2eb;
+  --popover: #201c18;
+  --popover-foreground: #f5f2eb;
+  --surface-subtle: #181512;
+  --surface-hover: #26221e;
 
-  --border: #27272a;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-strong: #3f3f46;
-  --input: #27272a;
+  --border: #2e2924;
+  --border-subtle: rgba(245, 242, 235, 0.06);
+  --border-strong: #3f3831;
+  --input: #2e2924;
 
-  --primary: #fafafa;
-  --primary-foreground: #09090b;
-  --secondary: #18181b;
-  --secondary-foreground: #e4e4e7;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --subtle-foreground: #71717a;
-  --ring: #d4d4d8;
+  --primary: #14b8a6;
+  --primary-hover: #2dd4bf;
+  --primary-foreground: #141210;
+  --secondary: #26221e;
+  --secondary-foreground: #f5f2eb;
+  --muted: #26221e;
+  --muted-foreground: #a8a29e;
+  --subtle-foreground: #78716c;
+  --ring: #14b8a6;
 
-  --accent: #10b981;
-  --accent-foreground: #09090b;
-  --success: #10b981;
-  --success-muted: rgba(16, 185, 129, 0.12);
-  --warning: #f59e0b;
-  --warning-muted: rgba(245, 158, 11, 0.12);
-  --destructive: #ef4444;
-  --destructive-foreground: #09090b;
-  --destructive-muted: rgba(239, 68, 68, 0.12);
+  --accent: #34d399;
+  --accent-foreground: #141210;
+  --success: #34d399;
+  --success-muted: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.24);
+  --warning: #fbbf24;
+  --warning-muted: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.24);
+  --destructive: #f87171;
+  --destructive-foreground: #141210;
+  --destructive-muted: rgba(248, 113, 113, 0.12);
+  --destructive-border: rgba(248, 113, 113, 0.24);
 
-  --success-text: #34d399;
-  --warning-text: #fbbf24;
-  --destructive-text: #f87171;
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  --shadow-receipt: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
 
-  --shadow-card: none;
-  --shadow-paper: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --selection: rgba(250, 250, 250, 0.18);
-  --scrollbar: #27272a;
-  --scrollbar-hover: #3f3f46;
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --selection: rgba(20, 184, 166, 0.24);
+  --scrollbar: #3f3831;
+  --scrollbar-hover: #574e45;
+  --grid-line: rgba(245, 242, 235, 0.045);
 }
 
-/* Legacy names still used by existing components */
+/* Names used by existing components */
 :root,
 .dark {
   --surface: var(--card);
   --surface-muted: var(--secondary);
   --danger: var(--destructive);
   --danger-muted: var(--destructive-muted);
+  --success-text: var(--success);
+  --warning-text: var(--warning);
+  --destructive-text: var(--destructive);
+  --shadow-paper: var(--shadow-receipt);
 }
 
 /* 3. Base elements */
@@ -177,7 +179,7 @@
 
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--background), 0 0 0 3px var(--ring);
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
   }
 
   a,
@@ -208,7 +210,6 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-hover);
 }
-/* Firefox only: in Chrome these would override the rules above */
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
@@ -216,16 +217,15 @@
   }
 }
 
-/* 5. Deal Closer components (Tailwind utilities can still override these) */
+/* 5. Deal Closer components */
 @layer components {
   .surface-card {
     background-color: var(--card);
     color: var(--card-foreground);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-    transition: border-color 150ms ease, background-color 150ms ease,
-      box-shadow 150ms ease;
+    box-shadow: var(--shadow-xs);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   .surface-card:hover {
     border-color: var(--border-strong);
@@ -236,7 +236,7 @@
     color: var(--card-foreground);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-paper);
+    box-shadow: var(--shadow-receipt);
     font-variant-numeric: tabular-nums;
   }
 
@@ -245,23 +245,27 @@
     border-top: 1px dashed var(--border-strong);
   }
 
+  /* `.grid-bg-subtle` is the earlier name, kept so nothing breaks */
+  .paper-grid-subtle,
   .grid-bg-subtle {
     background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
-  /* Status badges */
   .status-success {
     color: var(--success-text);
     background-color: var(--success-muted);
+    border-color: var(--success-border);
   }
   .status-warning {
     color: var(--warning-text);
     background-color: var(--warning-muted);
+    border-color: var(--warning-border);
   }
   .status-danger {
     color: var(--destructive-text);
     background-color: var(--destructive-muted);
+    border-color: var(--destructive-border);
   }
 }
 
@@ -283,15 +287,15 @@
   }
 }
 
-/* 7. Print and PDF receipts: always black on white */
+/* 7. Print and PDF receipts */
 @media print {
   :root,
   .dark {
     color-scheme: light;
     --background: #ffffff;
-    --foreground: #09090b;
+    --foreground: #111111;
     --card: #ffffff;
-    --card-foreground: #09090b;
+    --card-foreground: #111111;
     --secondary: #ffffff;
     --muted: #ffffff;
     --muted-foreground: #3f3f46;
@@ -299,9 +303,6 @@
     --border: #a1a1aa;
     --border-subtle: #d4d4d8;
     --border-strong: #71717a;
-    --success-text: #047857;
-    --warning-text: #b45309;
-    --destructive-text: #b91c1c;
   }
 
   * {
@@ -313,7 +314,8 @@
   button,
   [role="dialog"],
   [data-print="hide"],
-  .print-hidden {
+  .print-hidden,
+  .no-print {
     display: none !important;
   }
 
@@ -324,16 +326,18 @@
   }
 
   .receipt-paper {
+    width: 100%;
+    max-width: none;
     break-inside: avoid;
   }
 
-  /* Overrides hardcoded classes such as text-white inside receipts */
   .receipt-paper,
   .receipt-paper * {
-    color: #09090b !important;
+    color: #111111 !important;
     background-color: transparent !important;
   }
 
+  .paper-grid-subtle,
   .grid-bg-subtle {
     background-image: none;
   }
