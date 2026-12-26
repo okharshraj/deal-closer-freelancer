@@ -2,45 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Deal Closer design system
+   Light is the default. Add class="dark" to <html> for dark.
+   Components read tokens only, so both themes share the same rules.
+   ========================================================================== */
+
+/* 1. Light theme */
 :root {
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --foreground: #0f172a;
-  --muted-foreground: #64748b;
-  --primary: #0f172a;
-  --primary-foreground: #ffffff;
-  --accent: #4f46e5;
-  --accent-foreground: #ffffff;
-  --success: #15803d;
-  --success-muted: #f0fdf4;
-  --warning: #b45309;
+  color-scheme: light;
+
+  /* Surfaces */
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --surface-subtle: #fafafa;
+  --surface-hover: #f4f4f5;
+
+  /* Borders */
+  --border: #e4e4e7;
+  --border-subtle: rgba(9, 9, 11, 0.06);
+  --border-strong: #d4d4d8;
+  --input: #e4e4e7;
+
+  /* Actions and text */
+  --primary: #09090b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --subtle-foreground: #a1a1aa;
+  --ring: #18181b;
+
+  /* Status: fills, icons, borders */
+  --accent: #059669;
+  --accent-foreground: #09090b;
+  --success: #059669;
+  --success-muted: #ecfdf5;
+  --warning: #d97706;
   --warning-muted: #fffbeb;
-  --danger: #b91c1c;
-  --danger-muted: #fef2f2;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-muted: #fef2f2;
+
+  /* Status: small text (darker, for contrast) */
+  --success-text: #047857;
+  --warning-text: #b45309;
+  --destructive-text: #b91c1c;
+
+  /* Effects */
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-paper: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --selection: rgba(9, 9, 11, 0.12);
+  --scrollbar: #d4d4d8;
+  --scrollbar-hover: #a1a1aa;
+  --grid-line: rgba(9, 9, 11, 0.04);
+
+  /* Geometry and motion (same in both themes) */
+  --radius: 0.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* 2. Dark theme */
 .dark {
-  --background: #0e1116;
-  --surface: #151921;
-  --surface-muted: #1c222d;
-  --border: #262d3b;
-  --foreground: #f1f5f9;
-  --muted-foreground: #94a3b8;
-  --primary: #f8fafc;
-  --primary-foreground: #0f172a;
-  --accent: #6366f1;
-  --accent-foreground: #ffffff;
-  --success: #4ade80;
-  --success-muted: #052e16;
-  --warning: #fbbf24;
-  --warning-muted: #451a03;
-  --danger: #f87171;
-  --danger-muted: #450a0a;
+  color-scheme: dark;
+
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #141416;
+  --popover-foreground: #fafafa;
+  --surface-subtle: #111113;
+  --surface-hover: #18181b;
+
+  --border: #27272a;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: #3f3f46;
+  --input: #27272a;
+
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #18181b;
+  --secondary-foreground: #e4e4e7;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --subtle-foreground: #71717a;
+  --ring: #d4d4d8;
+
+  --accent: #10b981;
+  --accent-foreground: #09090b;
+  --success: #10b981;
+  --success-muted: rgba(16, 185, 129, 0.12);
+  --warning: #f59e0b;
+  --warning-muted: rgba(245, 158, 11, 0.12);
+  --destructive: #ef4444;
+  --destructive-foreground: #09090b;
+  --destructive-muted: rgba(239, 68, 68, 0.12);
+
+  --success-text: #34d399;
+  --warning-text: #fbbf24;
+  --destructive-text: #f87171;
+
+  --shadow-card: none;
+  --shadow-paper: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --selection: rgba(250, 250, 250, 0.18);
+  --scrollbar: #27272a;
+  --scrollbar-hover: #3f3f46;
+  --grid-line: rgba(255, 255, 255, 0.04);
 }
 
+/* Legacy names still used by existing components */
+:root,
+.dark {
+  --surface: var(--card);
+  --surface-muted: var(--secondary);
+  --danger: var(--destructive);
+  --danger-muted: var(--destructive-muted);
+}
+
+/* 3. Base elements */
 @layer base {
+  * {
+    border-color: var(--border);
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -50,12 +143,125 @@
     background-color: var(--background);
     color: var(--foreground);
     overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  time,
+  code,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::placeholder {
+    color: var(--subtle-foreground);
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 3px var(--ring);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"] {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+/* 4. Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+/* Firefox only: in Chrome these would override the rules above */
+@supports not selector(::-webkit-scrollbar) {
   * {
-    border-color: var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+}
+
+/* 5. Deal Closer components (Tailwind utilities can still override these) */
+@layer components {
+  .surface-card {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: border-color 150ms ease, background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .surface-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .receipt-paper {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-paper);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .receipt-divider {
+    border: 0;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .grid-bg-subtle {
+    background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Status badges */
+  .status-success {
+    color: var(--success-text);
+    background-color: var(--success-muted);
+  }
+  .status-warning {
+    color: var(--warning-text);
+    background-color: var(--warning-muted);
+  }
+  .status-danger {
+    color: var(--destructive-text);
+    background-color: var(--destructive-muted);
   }
 }
 
@@ -63,12 +269,72 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 6. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* 7. Print and PDF receipts: always black on white */
+@media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #09090b;
+    --card: #ffffff;
+    --card-foreground: #09090b;
+    --secondary: #ffffff;
+    --muted: #ffffff;
+    --muted-foreground: #3f3f46;
+    --subtle-foreground: #52525b;
+    --border: #a1a1aa;
+    --border-subtle: #d4d4d8;
+    --border-strong: #71717a;
+    --success-text: #047857;
+    --warning-text: #b45309;
+    --destructive-text: #b91c1c;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+
+  nav,
+  aside,
+  button,
+  [role="dialog"],
+  [data-print="hide"],
+  .print-hidden {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    overflow: visible;
+  }
+
+  .receipt-paper {
+    break-inside: avoid;
+  }
+
+  /* Overrides hardcoded classes such as text-white inside receipts */
+  .receipt-paper,
+  .receipt-paper * {
+    color: #09090b !important;
+    background-color: transparent !important;
+  }
+
+  .grid-bg-subtle {
+    background-image: none;
   }
 }
