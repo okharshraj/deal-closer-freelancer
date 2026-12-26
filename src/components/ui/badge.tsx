@@ -9,12 +9,9 @@ const variantStyles = {
   default: "border-border bg-surface-muted text-foreground",
   outline: "border-border bg-transparent text-muted-foreground",
   secondary: "border-transparent bg-surface-muted text-muted-foreground",
-  success:
-    "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  warning:
-    "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  destructive:
-    "border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-400",
+  success: "status-success",
+  warning: "status-warning",
+  destructive: "status-danger",
 } as const;
 
 type Variant = keyof typeof variantStyles;
@@ -53,15 +50,8 @@ export function Badge({
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        badgeVariants({ variant: variant ?? toneToVariant[tone] }),
-        className
-      )}
-    >
-      {dot ? (
-        <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-      ) : null}
+    <span className={badgeVariants({ variant: variant ?? toneToVariant[tone], className })}>
+      {dot ? <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" /> : null}
       {children}
     </span>
   );
