@@ -1,22 +1,38 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Deal Closer — Agree, Collect Advance, Preview & Deliver",
+    default: "Deal Closer — Lock terms, get paid faster",
     template: "%s | Deal Closer",
   },
   description:
-    "One simple link for freelance video editors and graphic designers to agree on scope, collect advances via Razorpay, share previews, track revisions, and deliver final files after payment.",
+    "Freelancers lock scope and price with clients, collect payments through Razorpay, and issue tamper-proof receipts that anyone can verify.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
+};
+
+// Runs before first paint so the saved theme applies without a flash
 const themeScript = `
 (function(){
   try {
@@ -29,11 +45,18 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${sans.variable} ${mono.variable} scroll-smooth motion-reduce:scroll-auto`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">{children}</body>
+      <body className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased selection:bg-[var(--selection)] selection:text-foreground">
+        {children}
+      </body>
     </html>
   );
 }
